@@ -4,13 +4,13 @@ import Image from "next/image";
 const guardData = [
   {
     title: "Residential Security Team",
-    image: "/images/res01.jpg",
+    image: "/images/Res01.jpg", 
     alt: "Residential security guards in Jaipur protecting homes and societies",
     desc: "Trained residential security guards ensuring safety for homes, apartments and societies in Jaipur.",
   },
   {
     title: "Commercial Security Team",
-    image: "/images/com01.jpg",
+    image: "/images/Com01.jpg",
     alt: "Commercial security guards for offices, malls and corporate buildings in Jaipur",
     desc: "Professional security guards for offices, malls and corporate spaces with strict access control.",
   },
