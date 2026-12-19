@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -33,6 +34,10 @@ const Header = () => {
 
   useEffect(() => {
     document.body.style.overflow = isSidebarOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isSidebarOpen]);
 
   const isActive = (path) =>
@@ -41,40 +46,62 @@ const Header = () => {
   return (
     <header className="bg-[rgb(28,28,28)] text-white sticky top-0 z-50">
 
-      {/* ===== TOP YELLOW BAR (POLISHED) ===== */}
-      <div className="hidden sm:block bg-yellow-400 py-2">
+      {/* ===== TOP YELLOW BAR ===== */}
+      <div className="bg-yellow-400 py-1 sm:py-2">
         <div className="px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center text-black font-medium text-sm">
+          <div className="flex justify-around sm:justify-between items-center text-black font-medium text-sm">
 
             {/* LOCATION */}
             <a
-              href="https://maps.app.goo.gl/gBeHbh42iuJtgXMy5"
+              href="https://www.google.com/maps/place/Rakshak+Command+Security+Services/data=!4m2!3m1!1s0x396db3ecd1bf5973:0xbe1ac6a13a809fdc"
               target="_blank"
-              className="flex items-center gap-2 cursor-pointer no-underline
-                         transition-transform duration-300 hover:scale-110 hover:opacity-90"
+              rel="noopener noreferrer"
+              aria-label="Open Rakshak Command location"
+              title="View Location"
+              className="flex items-center justify-center gap-2 cursor-pointer no-underline
+                         transition-transform duration-300 hover:scale-110 hover:opacity-90
+                         py-1 sm:py-0"
             >
-              <MapPin className="w-4 h-4" />
-              Jaipur
+              <MapPin className="w-5 h-5 sm:w-4 sm:h-4" />
+
+              <span className="hidden sm:inline">
+                Jaipur
+              </span>
             </a>
 
             {/* PHONE */}
             <a
               href="tel:+918003001702"
-              className="flex items-center gap-2 cursor-pointer no-underline
-                         transition-transform duration-300 hover:scale-110 hover:opacity-90"
+              aria-label="Call Rakshak Command"
+              title="Call Us"
+              className="flex items-center justify-center gap-2 cursor-pointer no-underline
+                         transition-transform duration-300 hover:scale-110 hover:opacity-90
+                         py-1 sm:py-0"
             >
-              <Phone className="w-4 h-4" />
-              +91 8003001702
+              <Phone className="w-5 h-5 sm:w-4 sm:h-4" />
+
+              <span className="hidden sm:inline">
+                +91 8003001702
+              </span>
             </a>
 
             {/* EMAIL */}
             <a
               href="mailto:rakshakcommand@gmail.com"
-              className="flex items-center gap-2 cursor-pointer no-underline
-                         transition-transform duration-300 hover:scale-110 hover:opacity-90"
+              aria-label="Email Rakshak Command"
+              title="Email Us"
+              className="flex items-center justify-center gap-2 cursor-pointer no-underline
+                         transition-transform duration-300 hover:scale-110 hover:opacity-90
+                         py-1 sm:py-0"
             >
-              <Mail className="w-4 h-4" />
-              rakshakcommand@gmail.com
+              <Mail
+                className="w-5 h-5 sm:w-4 sm:h-4 pointer-events-none"
+                aria-hidden="true"
+              />
+
+              <span className="hidden sm:inline pointer-events-none">
+                rakshakcommand@gmail.com
+              </span>
             </a>
 
           </div>
@@ -98,6 +125,7 @@ const Header = () => {
                 height={60}
                 priority
               />
+
               <span className="font-bold text-lg md:text-xl">
                 RAKSHAK COMMAND
               </span>
@@ -106,6 +134,7 @@ const Header = () => {
             {/* DESKTOP NAV */}
             <nav className="hidden md:block">
               <ul className="flex items-center gap-6">
+
                 {navItems.map((item) => (
                   <li key={item.path}>
                     <Link
@@ -122,16 +151,21 @@ const Header = () => {
                     </Link>
                   </li>
                 ))}
+
               </ul>
             </nav>
 
             {/* MOBILE MENU BUTTON */}
             <button
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded={isSidebarOpen}
               onClick={() => setIsSidebarOpen(true)}
               className="md:hidden text-yellow-400 relative z-[40]"
             >
               <Menu />
             </button>
+
           </div>
         </div>
       </div>
@@ -146,7 +180,10 @@ const Header = () => {
             className="absolute right-0 top-0 h-full w-64 bg-[rgb(28,28,28)] p-6"
             onClick={(e) => e.stopPropagation()}
           >
+
             <button
+              type="button"
+              aria-label="Close navigation menu"
               onClick={() => setIsSidebarOpen(false)}
               className="text-yellow-400 mb-6"
             >
@@ -154,6 +191,7 @@ const Header = () => {
             </button>
 
             <ul className="space-y-3">
+
               {navItems.map((item) => (
                 <li key={item.path}>
                   <Link
@@ -172,10 +210,12 @@ const Header = () => {
                   </Link>
                 </li>
               ))}
+
             </ul>
           </div>
         </div>
       )}
+
     </header>
   );
 };

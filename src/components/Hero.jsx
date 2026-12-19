@@ -1,23 +1,33 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import emailjs from "@emailjs/browser";
 
+/* ===== SLIDER IMAGES ===== */
+
+const desktopImages = [
+  "/images/hero-1.jpg",
+  "/images/hero-2.jpg",
+  "/images/hero-3.jpg",
+];
+
+const mobileImages = [
+  "/images/hero-mob-1.jpg",
+  "/images/hero-mob-2.jpg",
+  "/images/hero-mob-3.jpg",
+];
+
+const initialForm = {
+  name: "",
+  phone: "",
+  email: "",
+  service: "",
+  user_message: "",
+};
+
 export default function Hero() {
-  /* ===== SLIDER IMAGES ===== */
-  const desktopImages = [
-    "/images/hero-1.jpg",
-    "/images/hero-2.jpg",
-    "/images/hero-3.jpg",
-  ];
-
-  const mobileImages = [
-    "/images/hero-mob-1.jpg",
-    "/images/hero-mob-2.jpg",
-    "/images/hero-mob-3.jpg",
-  ];
-
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -26,63 +36,88 @@ export default function Hero() {
     }, 4000);
 
     return () => clearInterval(t);
-  }, [desktopImages.length]);
+  }, []);
 
   /* ===== MODAL ===== */
+
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState(initialForm);
 
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    service: "",
-    user_message: "",
-  });
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
 
   function openModal() {
     setStatus("");
+    setIsSuccess(false);
     setIsOpen(true);
-    document.body.style.overflow = "hidden";
   }
 
   function closeModal() {
+    if (loading) return;
     setIsOpen(false);
-    document.body.style.overflow = "";
   }
 
   function handleChange(e) {
     const { name, value } = e.target;
-    setForm((f) => ({ ...f, [name]: value }));
+
+    setForm((f) => ({
+      ...f,
+      [name]: value,
+    }));
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
 
+    if (loading) return;
+
     if (!form.name || !form.phone || !form.email || !form.service) {
+      setIsSuccess(false);
       setStatus("Please fill all required fields.");
       return;
     }
 
-    try {
-      setLoading(true);
+    setLoading(true);
+    setStatus("");
 
-      await emailjs.send(
+    try {
+      const result = await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID_INQUIRY_FORM,
-        form,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+        {
+          ...form,
+          title: "New Security Service Inquiry",
+        },
+        {
+          publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+        }
       );
 
-      setStatus("✅ Inquiry sent successfully");
-      setTimeout(() => {
-        setLoading(false);
-        closeModal();
-      }, 1200);
-    } catch {
+      if (result.status === 200) {
+        setIsSuccess(true);
+        setStatus(
+          "Inquiry sent successfully! Our team will contact you shortly."
+        );
+        setForm(initialForm);
+      }
+    } catch (error) {
+      console.error("EmailJS Inquiry Form Error:", error);
+
+      setIsSuccess(false);
+      setStatus("Failed to send inquiry. Please try again.");
+    } finally {
       setLoading(false);
-      setStatus("❌ Something went wrong");
     }
   }
 
@@ -94,17 +129,22 @@ export default function Hero() {
         Professional Security Guard Services in Jaipur | Rakshak Command
       </h1>
 
-      {/* ===== BACKGROUND SLIDER (OPTIMIZED) ===== */}
+      {/* ===== BACKGROUND SLIDER ===== */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
 
         {/* DESKTOP SLIDER */}
         <div className="hidden md:block h-full">
           <div
             className="flex h-full transition-transform duration-1000"
-            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+            style={{
+              transform: `translateX(-${currentSlide * 100}%)`,
+            }}
           >
             {desktopImages.map((img, i) => (
-              <div key={i} className="w-full h-full flex-shrink-0 relative">
+              <div
+                key={i}
+                className="w-full h-full flex-shrink-0 relative"
+              >
                 <Image
                   src={img}
                   alt="Security guard services in Jaipur by Rakshak Command"
@@ -122,10 +162,15 @@ export default function Hero() {
         <div className="block md:hidden h-full">
           <div
             className="flex h-full transition-transform duration-1000"
-            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+            style={{
+              transform: `translateX(-${currentSlide * 100}%)`,
+            }}
           >
             {mobileImages.map((img, i) => (
-              <div key={i} className="w-full h-full flex-shrink-0 relative">
+              <div
+                key={i}
+                className="w-full h-full flex-shrink-0 relative"
+              >
                 <Image
                   src={img}
                   alt="Professional security guards in Jaipur"
@@ -146,9 +191,12 @@ export default function Hero() {
       {/* ===== HERO CONTENT ===== */}
       <section className="flex-1 flex items-center">
         <div className="w-full max-w-6xl mx-auto px-4 pt-8 pb-12 md:pt-20 md:pb-20 text-white">
+
           <p className="text-3xl md:text-5xl font-extrabold uppercase">
             Your Safety <br />
-            <span className="text-yellow-400">Our Responsibility</span>
+            <span className="text-yellow-400">
+              Our Responsibility
+            </span>
           </p>
 
           <p className="mt-5 max-w-xl text-gray-200">
@@ -159,12 +207,14 @@ export default function Hero() {
             <a
               href="https://wa.me/918003001702"
               target="_blank"
+              rel="noopener noreferrer"
               className="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-md hover:scale-105 transition"
             >
               Chat on WhatsApp
             </a>
 
             <button
+              type="button"
               onClick={openModal}
               className="px-6 py-3 border border-yellow-400 rounded-md hover:bg-yellow-400 hover:text-black font-semibold transition"
             >
@@ -177,37 +227,57 @@ export default function Hero() {
       {/* ===== LIVE TICKER ===== */}
       <LiveTicker />
 
-      {/* ===== MODAL ===== */}
+      {/* ===== INQUIRY FORM MODAL ===== */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div onClick={closeModal} className="absolute inset-0 bg-black/60" />
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Security Service Inquiry Form"
+        >
+          <div
+            onClick={closeModal}
+            className="absolute inset-0 bg-black/60"
+          />
+
           <div className="bg-white p-6 rounded-md z-10 w-full max-w-md">
             <form onSubmit={handleSubmit} className="space-y-3">
 
               <input
+                type="text"
                 name="name"
+                value={form.name}
                 onChange={handleChange}
+                required
                 className="w-full border p-2 text-black bg-white placeholder-gray-500"
                 placeholder="Name"
               />
 
               <input
+                type="tel"
                 name="phone"
+                value={form.phone}
                 onChange={handleChange}
+                required
                 className="w-full border p-2 text-black bg-white placeholder-gray-500"
                 placeholder="Phone"
               />
 
               <input
+                type="email"
                 name="email"
+                value={form.email}
                 onChange={handleChange}
+                required
                 className="w-full border p-2 text-black bg-white placeholder-gray-500"
                 placeholder="Email"
               />
 
               <select
                 name="service"
+                value={form.service}
                 onChange={handleChange}
+                required
                 className="w-full border p-2 text-black bg-white"
               >
                 <option value="">Select Service</option>
@@ -219,15 +289,41 @@ export default function Hero() {
 
               <textarea
                 name="user_message"
+                value={form.user_message}
+                onChange={handleChange}
                 className="w-full border p-2 text-black bg-white placeholder-gray-500"
                 placeholder="Message"
               />
 
-              <button className="w-full bg-yellow-400 py-2 font-semibold">
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-yellow-400 py-2 font-semibold text-black disabled:opacity-60 disabled:cursor-not-allowed"
+              >
                 {loading ? "Sending..." : "Submit"}
               </button>
 
-              {status && <p className="text-center text-black">{status}</p>}
+              {status && (
+                <p
+                  role="status"
+                  className={`text-center ${
+                    isSuccess ? "text-green-600" : "text-red-600"
+                  }`}
+                >
+                  {status}
+                </p>
+              )}
+
+              {isSuccess && (
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="w-full text-center text-black underline"
+                >
+                  Close
+                </button>
+              )}
+
             </form>
           </div>
         </div>
@@ -250,13 +346,17 @@ function LiveTicker() {
   const [time, setTime] = useState("");
 
   useEffect(() => {
-    const b = setInterval(() => setIndex((i) => (i + 1) % badges.length), 2500);
+    const b = setInterval(() => {
+      setIndex((i) => (i + 1) % 4);
+    }, 2500);
+
     return () => clearInterval(b);
   }, []);
 
   useEffect(() => {
     const t = setInterval(() => {
       const now = new Date();
+
       setTime(
         now.toLocaleString("en-IN", {
           day: "2-digit",
@@ -268,6 +368,7 @@ function LiveTicker() {
         })
       );
     }, 1000);
+
     return () => clearInterval(t);
   }, []);
 
@@ -275,7 +376,9 @@ function LiveTicker() {
     <div className="relative bg-yellow-400 overflow-hidden py-2">
       <div
         className="ticker-track flex w-max"
-        style={{ animation: "slideRTL 25s linear infinite" }}
+        style={{
+          animation: "slideRTL 25s linear infinite",
+        }}
       >
         <TickerRow badges={badges} index={index} time={time} />
         <TickerRow badges={badges} index={index} time={time} />
@@ -286,17 +389,29 @@ function LiveTicker() {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
+
         .badge {
           min-width: 120px;
           text-align: center;
           box-shadow: 0 0 14px rgba(0,0,0,0.4);
           animation: blink 1.2s infinite;
         }
+
         .hiring { background:#16a34a; }
-        .vip { background:linear-gradient(135deg,#facc15,#a16207); color:#000; }
+
+        .vip {
+          background:linear-gradient(135deg,#facc15,#a16207);
+          color:#000;
+        }
+
         .update { background:#2563eb; }
+
         .urgent { background:#dc2626; }
-        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+        @keyframes blink {
+          0%,100% { opacity:1; }
+          50% { opacity:.5; }
+        }
       `}</style>
     </div>
   );
@@ -305,21 +420,29 @@ function LiveTicker() {
 function TickerRow({ badges, index, time }) {
   return (
     <div className="flex items-center">
+
       <span
         className={`mx-3 px-4 py-1 text-xs font-extrabold rounded-full text-white badge ${badges[index].cls}`}
       >
         {badges[index].text}
       </span>
-      <p className="mx-6 font-semibold text-black">🕒 {time}</p>
+
+      <p className="mx-6 font-semibold text-black">
+        🕒 {time}
+      </p>
+
       <p className="mx-6 font-bold text-black">
         WE ARE HIRING SECURITY GUARDS – JAIPUR
       </p>
+
       <p className="mx-6 font-bold text-black">
         📞 CONTACT: +91-8003001702
       </p>
+
       <p className="mx-6 font-bold text-black">
         🛡️ PROFESSIONAL SECURITY SERVICES 24×7
       </p>
+
     </div>
   );
 }

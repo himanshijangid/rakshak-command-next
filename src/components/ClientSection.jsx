@@ -144,9 +144,7 @@ export default function ClientSection() {
               </div>
             </div>
 
-            <p className="text-center text-xs text-gray-400 mt-8">
-              Trusted partnerships. Professional protection.
-            </p>
+            
 
           </div>
         </div>

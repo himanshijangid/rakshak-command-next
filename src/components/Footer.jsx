@@ -1,10 +1,15 @@
+
 import Link from "next/link";
 import { LuMapPin } from "react-icons/lu";
-import { FaWhatsapp, FaInstagram, FaPhoneAlt } from "react-icons/fa";
+import {
+  FaWhatsapp,
+  FaInstagram,
+  FaPhoneAlt,
+  FaYoutube,
+  FaLinkedin,
+} from "react-icons/fa";
 import { FaThreads, FaFacebookF } from "react-icons/fa6";
 import { MdMail } from "react-icons/md";
-import { FaYoutube } from "react-icons/fa";
-
 
 const Footer = () => {
   return (
@@ -18,6 +23,7 @@ const Footer = () => {
               <Link href="/" className="block text-2xl font-bold mb-4">
                 Rakshak Command
               </Link>
+
               <p className="text-gray-300 text-sm">
                 “Led by Ex-Servicemen and trusted across Jaipur, we deliver disciplined,
                 24/7 protection for your home, business, and peace of mind.”
@@ -26,111 +32,166 @@ const Footer = () => {
 
             {/* Useful Links */}
             <div>
-              <h5 className="text-xl font-semibold mb-4">Useful Links</h5>
+              <h5 className="text-xl font-semibold mb-4">
+                Useful Links
+              </h5>
+
               <ul className="space-y-2">
-                <li><Link href="/" className="hover:text-yellow-400">Home</Link></li>
-                <li><Link href="/about" className="hover:text-yellow-400">About Us</Link></li>
-                <li><Link href="/services" className="hover:text-yellow-400">Services</Link></li>
-                <li><Link href="/contact" className="hover:text-yellow-400">Contact Us</Link></li>
-                <li><Link href="/guards" className="hover:text-yellow-400">Guards</Link></li>
+                <li>
+                  <Link href="/" className="hover:text-yellow-400">
+                    Home
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/about" className="hover:text-yellow-400">
+                    About Us
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/services" className="hover:text-yellow-400">
+                    Services
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/contact" className="hover:text-yellow-400">
+                    Contact Us
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/guards" className="hover:text-yellow-400">
+                    Guards
+                  </Link>
+                </li>
               </ul>
             </div>
 
             {/* Contact */}
             <div>
-              <h5 className="text-xl font-semibold mb-4">Contact Us</h5>
+              <h5 className="text-xl font-semibold mb-4">
+                Contact Us
+              </h5>
+
               <div className="flex flex-col space-y-3">
+
+                {/* Google Maps Location */}
                 <a
-                  href="https://maps.app.goo.gl/gBeHbh42iuJtgXMy5"
+                  href="https://www.google.com/maps/place/Rakshak+Command+Security+Services/data=!4m2!3m1!1s0x396db3ecd1bf5973:0xbe1ac6a13a809fdc"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="View Rakshak Command location on Google Maps"
                   className="flex items-start hover:text-yellow-400"
                 >
-                  <LuMapPin className="w-9 h-9 mr-2 text-yellow-400" />
+                  <LuMapPin className="w-9 h-9 mr-2 text-yellow-400 shrink-0" />
+
                   <span className="text-sm">
                     P.N.- 1, 2 Narayan Dham 3rd, Rani Colony, Niwaru Road,
                     Jhotwara, Jaipur
                   </span>
                 </a>
 
-                <a href="tel:+918003001702" className="flex items-center hover:text-yellow-400">
-                  <FaPhoneAlt className="w-4 h-4 mr-2 text-yellow-400" />
-                  +91 8003001702
-                </a>
-{/* 
-                <a href="tel:+919351696417" className="flex items-center hover:text-yellow-400">
-                  <FaPhoneAlt className="w-4 h-4 mr-2 text-yellow-400" />
-                  +91 9351696417
-                </a> */}
-
+                {/* Phone */}
                 <a
-                  href="mailto:rakshakcommand@gmail.com"
+                  href="tel:+918003001702"
+                  aria-label="Call Rakshak Command"
                   className="flex items-center hover:text-yellow-400"
                 >
-                  <MdMail className="w-5 h-5 mr-2 text-yellow-400" />
+                  <FaPhoneAlt className="w-4 h-4 mr-2 text-yellow-400 shrink-0" />
+                  +91 8003001702
+                </a>
+
+                {/* Email */}
+                <a
+                  href="mailto:rakshakcommand@gmail.com"
+                  aria-label="Email Rakshak Command"
+                  className="flex items-center hover:text-yellow-400"
+                >
+                  <MdMail className="w-5 h-5 mr-2 text-yellow-400 shrink-0" />
                   rakshakcommand@gmail.com
                 </a>
+
               </div>
             </div>
 
             {/* Social Media */}
-           <div>
-  <h5 className="text-xl font-semibold mb-4">Social Media</h5>
+            <div>
+              <h5 className="text-xl font-semibold mb-4">
+                Social Media
+              </h5>
 
-  <div className="flex space-x-4">
-    <a
-      href="https://www.facebook.com/profile.php?id=61576295347312"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Rakshak Command on Facebook"
-      className="hover:text-blue-400 transition"
-    >
-      <FaFacebookF className="w-6 h-6" />
-    </a>
+              <div className="flex flex-wrap items-center gap-4">
 
+                {/* Facebook */}
+                <a
+                  href="https://www.facebook.com/profile.php?id=61576295347312"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Rakshak Command on Facebook"
+                  className="hover:text-blue-400 transition"
+                >
+                  <FaFacebookF className="w-6 h-6" />
+                </a>
 
-    <a
-      href="https://wa.me/918003001702?text=Hello%20Rakshak%20Command%20Security%20Team!"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with Rakshak Command on WhatsApp"
-      className="hover:text-green-400 transition"
-    >
-      <FaWhatsapp className="w-6 h-6" />
-    </a>
+                {/* WhatsApp */}
+                <a
+                  href="https://wa.me/918003001702?text=Hello%20Rakshak%20Command%20Security%20Team!"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with Rakshak Command on WhatsApp"
+                  className="hover:text-green-400 transition"
+                >
+                  <FaWhatsapp className="w-6 h-6" />
+                </a>
 
-    <a
-      href="https://www.instagram.com/rakshakcommand/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Rakshak Command on Instagram"
-      className="hover:text-red-400 transition"
-    >
-      <FaInstagram className="w-6 h-6" />
-    </a>
+                {/* Instagram */}
+                <a
+                  href="https://www.instagram.com/rakshakcommand/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Rakshak Command on Instagram"
+                  className="hover:text-red-400 transition"
+                >
+                  <FaInstagram className="w-6 h-6" />
+                </a>
 
-    <a
-      href="https://www.threads.com/@rakshakcommand"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Rakshak Command on Threads"
-      className="hover:opacity-80% transition"
-    >
-      <FaThreads className="w-6 h-6" />
-    </a>
+                {/* Threads */}
+                <a
+                  href="https://www.threads.com/@rakshakcommand"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Rakshak Command on Threads"
+                  className="hover:opacity-80 transition"
+                >
+                  <FaThreads className="w-6 h-6" />
+                </a>
 
-    {/* ✅ YOUTUBE */}
-    <a
-      href="https://www.youtube.com/@RakshakCommandSecurityServices"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Rakshak Command on YouTube"
-      className="hover:text-red-600 transition"
-    >
-      <FaYoutube className="w-6 h-6" />
-    </a>
-  </div>
-</div>
+                {/* YouTube */}
+                <a
+                  href="https://www.youtube.com/@RakshakCommandSecurityServices"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Rakshak Command on YouTube"
+                  className="hover:text-red-600 transition"
+                >
+                  <FaYoutube className="w-6 h-6" />
+                </a>
+
+               {/* LinkedIn */}
+<a
+  href="https://www.linkedin.com/company/rakshak-command-security-services/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Rakshak Command on LinkedIn"
+  className="text-white hover:text-blue-400 transition-colors duration-300"
+>
+  <FaLinkedin className="w-6 h-6" />
+</a>
+
+              </div>
+            </div>
 
           </div>
         </div>
