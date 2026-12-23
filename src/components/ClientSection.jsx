@@ -18,6 +18,8 @@ const clients = [
   { name: "Client 06", image: "/images/client%20logo/client06.png" },
   { name: "Client 07", image: "/images/client%20logo/client07.png" },
   { name: "Client 08", image: "/images/client%20logo/client08.png" },
+  { name: "Client 09", image: "/images/client%20logo/client09.png" },
+  { name: "Client 10", image: "/images/client%20logo/client10.png" },
 ];
 
 export default function ClientSection() {
