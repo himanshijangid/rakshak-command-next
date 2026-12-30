@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import emailjs from "@emailjs/browser";
+import { Download, Smartphone } from "lucide-react";
 
 /* ===== SLIDER IMAGES ===== */
 
@@ -122,7 +123,7 @@ export default function Hero() {
   }
 
   return (
-    <div className="relative flex flex-col h-[calc(100vh-72px)] md:h-[600px]">
+    <div className="relative flex flex-col min-h-[calc(100vh-72px)] md:min-h-[600px]">
 
       {/* ===== SEO H1 (HIDDEN) ===== */}
       <h1 className="sr-only">
@@ -220,6 +221,21 @@ export default function Hero() {
             >
               Inquiry Form
             </button>
+          </div>
+
+          {/* ===== GUARD APP INSTALL ===== */}
+          <div className="mt-4 inline-flex max-w-full flex-wrap items-center gap-3 rounded-md border border-yellow-400/50 bg-black/65 px-3 py-2.5 sm:gap-4 sm:px-4">
+            <div className="flex items-center gap-2 text-sm font-bold text-white sm:text-base">
+              <Smartphone className="h-5 w-5 shrink-0 text-yellow-400" aria-hidden="true" />
+              RCSS Guard App
+            </div>
+            <a
+              href="https://rakshak-command-operations.laceyorbit2048.chatgpt.site/guard"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-yellow-400 px-3 py-2 text-sm font-bold text-black transition hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Install Now
+            </a>
           </div>
         </div>
       </section>

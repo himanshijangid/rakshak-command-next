@@ -17,7 +17,6 @@ import {
   Users,
   MessageCircle,
   Image as ImageIcon,
-  Download,
   ShieldCheck,
 } from "lucide-react";
 
@@ -166,29 +165,12 @@ const Header = () => {
                     Admin Login
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={`${operationsUrl}/guard`}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-yellow-400 px-3 py-2 text-sm font-bold text-black transition hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Install Now
-                  </a>
-                </li>
 
               </ul>
             </nav>
 
             {/* MOBILE ACTIONS */}
             <div className="flex shrink-0 items-center gap-2 xl:hidden">
-              <a
-                href={`${operationsUrl}/guard`}
-                className="inline-flex items-center gap-1 rounded-md bg-yellow-400 px-2.5 py-2 text-xs font-bold text-black whitespace-nowrap transition hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400 sm:text-sm"
-              >
-                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Install Now
-              </a>
-
               {/* MOBILE MENU BUTTON */}
               <button
                 type="button"
@@ -254,16 +236,6 @@ const Header = () => {
                 >
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   Admin Login
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${operationsUrl}/guard`}
-                  onClick={() => setIsSidebarOpen(false)}
-                  className="flex items-center gap-3 rounded-md bg-yellow-400 px-4 py-3 font-bold text-black transition hover:bg-yellow-300"
-                >
-                  <Download className="h-5 w-5" aria-hidden="true" />
-                  Install Now
                 </a>
               </li>
 
