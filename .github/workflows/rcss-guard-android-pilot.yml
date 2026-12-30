@@ -1,0 +1,26 @@
+name: RCSS Guard Android pilot
+on:
+  push:
+    branches:
+      - rcss-guard-android-pilot
+    paths:
+      - 'android/rcss-guard/**'
+      - '.github/workflows/rcss-guard-android-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify pilot APK
+        run: bash android/rcss-guard/build-pilot.sh rcss-android-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RCSS-Guard-Pilot
+          path: |
+            rcss-android-output/RCSS-Guard-Pilot.apk
+            rcss-android-output/RCSS-Guard-Pilot.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
