@@ -230,7 +230,9 @@ export default function Hero() {
               RCSS Guard App
             </div>
             <a
-              href="https://rakshak-command-operations.laceyorbit2048.chatgpt.site/guard"
+              href="/download/guard-app"
+              download="RCSS-Guard-Pilot.apk"
+              aria-label="Install RCSS Guard App (download Android APK)"
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-yellow-400 px-3 py-2 text-sm font-bold text-black transition hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
