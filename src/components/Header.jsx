@@ -17,7 +17,11 @@ import {
   Users,
   MessageCircle,
   Image as ImageIcon,
+  Download,
+  ShieldCheck,
 } from "lucide-react";
+
+const operationsUrl = "https://rakshak-command-operations.laceyorbit2048.chatgpt.site";
 
 const Header = () => {
   const pathname = usePathname();
@@ -111,12 +115,12 @@ const Header = () => {
       {/* ===== MAIN NAV ===== */}
       <div className="shadow-md">
         <div className="px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center gap-3 h-16">
 
             {/* LOGO */}
             <Link
               href="/"
-              className="flex items-center gap-2 relative z-[60] cursor-pointer"
+              className="flex min-w-0 items-center gap-2 relative z-[60] cursor-pointer"
             >
               <Image
                 src="/images/logo.png"
@@ -124,16 +128,17 @@ const Header = () => {
                 width={60}
                 height={60}
                 priority
+                className="h-11 w-11 shrink-0 object-contain sm:h-[60px] sm:w-[60px]"
               />
 
-              <span className="font-bold text-lg md:text-xl">
+              <span className="min-w-0 font-bold text-xs leading-tight sm:text-lg xl:text-xl">
                 RAKSHAK COMMAND
               </span>
             </Link>
 
             {/* DESKTOP NAV */}
-            <nav className="hidden md:block">
-              <ul className="flex items-center gap-6">
+            <nav className="hidden xl:block">
+              <ul className="flex items-center gap-4 2xl:gap-6 whitespace-nowrap">
 
                 {navItems.map((item) => (
                   <li key={item.path}>
@@ -152,19 +157,49 @@ const Header = () => {
                   </li>
                 ))}
 
+                <li>
+                  <a
+                    href={`${operationsUrl}/admin`}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-yellow-400 px-3 py-2 text-sm font-semibold text-yellow-400 transition hover:bg-yellow-400 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
+                  >
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    Admin Login
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${operationsUrl}/guard`}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-yellow-400 px-3 py-2 text-sm font-bold text-black transition hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    Install Now
+                  </a>
+                </li>
+
               </ul>
             </nav>
 
-            {/* MOBILE MENU BUTTON */}
-            <button
-              type="button"
-              aria-label="Open navigation menu"
-              aria-expanded={isSidebarOpen}
-              onClick={() => setIsSidebarOpen(true)}
-              className="md:hidden text-yellow-400 relative z-[40]"
-            >
-              <Menu />
-            </button>
+            {/* MOBILE ACTIONS */}
+            <div className="flex shrink-0 items-center gap-2 xl:hidden">
+              <a
+                href={`${operationsUrl}/guard`}
+                className="inline-flex items-center gap-1 rounded-md bg-yellow-400 px-2.5 py-2 text-xs font-bold text-black whitespace-nowrap transition hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400 sm:text-sm"
+              >
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Install Now
+              </a>
+
+              {/* MOBILE MENU BUTTON */}
+              <button
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded={isSidebarOpen}
+                onClick={() => setIsSidebarOpen(true)}
+                className="text-yellow-400 relative z-[40] p-1 shrink-0"
+              >
+                <Menu />
+              </button>
+            </div>
 
           </div>
         </div>
@@ -177,7 +212,7 @@ const Header = () => {
           onClick={() => setIsSidebarOpen(false)}
         >
           <div
-            className="absolute right-0 top-0 h-full w-64 bg-[rgb(28,28,28)] p-6"
+            className="absolute right-0 top-0 h-full w-64 max-w-full overflow-y-auto bg-[rgb(28,28,28)] p-6"
             onClick={(e) => e.stopPropagation()}
           >
 
@@ -210,6 +245,27 @@ const Header = () => {
                   </Link>
                 </li>
               ))}
+
+              <li className="mt-4 border-t border-white/20 pt-4">
+                <a
+                  href={`${operationsUrl}/admin`}
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="flex items-center gap-3 rounded-md border border-yellow-400 px-4 py-3 font-semibold text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
+                >
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                  Admin Login
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${operationsUrl}/guard`}
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="flex items-center gap-3 rounded-md bg-yellow-400 px-4 py-3 font-bold text-black transition hover:bg-yellow-300"
+                >
+                  <Download className="h-5 w-5" aria-hidden="true" />
+                  Install Now
+                </a>
+              </li>
 
             </ul>
           </div>
