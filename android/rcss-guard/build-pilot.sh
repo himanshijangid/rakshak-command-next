@@ -18,7 +18,7 @@ cat > "$WORK/AndroidManifest.xml" <<'MANIFEST'
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="in.rakshakcommand.guard.pilot"
-    android:versionCode="3" android:versionName="1.2-pilot">
+    android:versionCode="4" android:versionName="1.3-pilot">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.CAMERA"/>
@@ -68,6 +68,8 @@ import android.webkit.GeolocationPermissions;
 import android.webkit.PermissionRequest;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
+import java.util.ArrayList;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -81,6 +83,9 @@ public class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/guard";
     private static final int CAMERA_CODE = 21;
     private static final int LOCATION_CODE = 22;
+    private static final int MEDIA_CODE = 23;
+    private ValueCallback<Uri[]> mediaPending;
+    private boolean mediaPhotos;
     private WebView web;
     private PermissionRequest cameraPending;
     private String locationOrigin;
@@ -131,7 +136,7 @@ public class MainActivity extends Activity {
         settings.setSupportMultipleWindows(false);
         settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setSaveFormData(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " RCSSGuardAndroid/1.0-pilot");
+        settings.setUserAgentString(settings.getUserAgentString() + " RCSSGuardAndroid/1.3-pilot");
         if (Build.VERSION.SDK_INT >= 26) settings.setSafeBrowsingEnabled(true);
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -166,6 +171,27 @@ public class MainActivity extends Activity {
         });
 
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (!activeTrusted() || !"/guard".equals(Uri.parse(web.getUrl()).getPath())) {
+                    callback.onReceiveValue(null); return true;
+                }
+                if (mediaPending != null) { mediaPending.onReceiveValue(null); mediaPending = null; }
+                String accepts = String.join(",", params.getAcceptTypes()).toLowerCase(java.util.Locale.ROOT);
+                mediaPhotos = accepts.contains("image/");
+                boolean video = accepts.contains("video/");
+                if (mediaPhotos == video) { callback.onReceiveValue(null); return true; }
+                Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                pick.addCategory(Intent.CATEGORY_OPENABLE);
+                pick.setType(mediaPhotos ? "image/*" : "video/*");
+                pick.putExtra(Intent.EXTRA_MIME_TYPES, mediaPhotos ? new String[]{"image/jpeg","image/png","image/webp"} : new String[]{"video/mp4","video/webm"});
+                pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, mediaPhotos && params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
+                pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                mediaPending = callback;
+                try { startActivityForResult(pick, MEDIA_CODE); }
+                catch (Exception e) { mediaPending = null; callback.onReceiveValue(null); message("Could not open the media picker."); }
+                return true;
+            }
+
             @Override public void onPermissionRequest(PermissionRequest request) {
                 runOnUiThread(() -> {
                     if (!activeTrusted() || !trustedOrigin(request.getOrigin())
@@ -252,6 +278,32 @@ public class MainActivity extends Activity {
         }
     }
 
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent result) {
+        super.onActivityResult(requestCode, resultCode, result);
+        if (requestCode != MEDIA_CODE) return;
+        ValueCallback<Uri[]> pending = mediaPending;
+        mediaPending = null;
+        if (pending == null) return;
+        if (resultCode != RESULT_OK || result == null || !activeTrusted()) { pending.onReceiveValue(null); return; }
+        ArrayList<Uri> selected = new ArrayList<>();
+        android.content.ClipData clip = result.getClipData();
+        if (clip != null) for (int i=0; i<clip.getItemCount(); i++) selected.add(clip.getItemAt(i).getUri());
+        else if (result.getData() != null) selected.add(result.getData());
+        if (selected.isEmpty() || selected.size() > (mediaPhotos ? 3 : 1)) {
+            message("Select up to three photos or one video."); pending.onReceiveValue(null); return;
+        }
+        try {
+            for (Uri uri : selected) {
+                if (uri == null || !"content".equals(uri.getScheme())) { pending.onReceiveValue(null); return; }
+                String mime = getContentResolver().getType(uri);
+                if (!(mediaPhotos ? Arrays.asList("image/jpeg","image/png","image/webp").contains(mime) : Arrays.asList("video/mp4","video/webm").contains(mime))) {
+                    message("Choose supported JPEG, PNG, WebP, MP4 or WebM files."); pending.onReceiveValue(null); return;
+                }
+            }
+            pending.onReceiveValue(selected.toArray(new Uri[0]));
+        } catch (Exception e) { pending.onReceiveValue(null); message("Unable to read selected media."); }
+    }
+
     @Override protected void onPause() {
         super.onPause();
         if (web != null) web.onPause();
@@ -267,6 +319,7 @@ public class MainActivity extends Activity {
             .setNegativeButton("Cancel", null).setPositiveButton("Close", (d, w) -> finish()).show();
     }
     @Override protected void onDestroy() {
+        if (mediaPending != null) { mediaPending.onReceiveValue(null); mediaPending = null; }
         if (cameraPending != null) cameraPending.deny();
         if (locationPending != null && locationOrigin != null) locationPending.invoke(locationOrigin, false, false);
         if (web != null) { web.stopLoading(); web.destroy(); web = null; }
