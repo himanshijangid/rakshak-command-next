@@ -1,146 +1,46 @@
 import Link from "next/link";
+import { services, servicePath } from "@/lib/services";
 
-export default function ServicesPage() {
+export default function Services({ pageHeading = false }) {
+  const Heading = pageHeading ? "h1" : "h2";
+  const ServiceHeading = pageHeading ? "h2" : "h3";
   return (
-    <main>
-
-      {/* ===== HERO INTRO STRIP ===== */}
+    <>
       <section className="bg-[rgb(28,28,28)] text-white py-12 md:py-16">
         <div className="max-w-6xl mx-auto px-4">
           <div className="border-l-4 border-yellow-400 pl-6">
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-wide">
-              Security Guard Services in Jaipur
-            </h1>
-
-            <p className="mt-4 max-w-3xl text-gray-300 leading-relaxed">
-              Rakshak Command Security Services is a trusted private security
-              agency in Jaipur offering professional, trained and verified
-              security guards for residential, commercial, industrial, event and
-              VIP security needs with 24×7 supervision.
-            </p>
+            <Heading className="text-3xl md:text-4xl font-extrabold tracking-wide">Security Guard Services in Jaipur</Heading>
+            <p className="mt-4 max-w-3xl text-gray-300 leading-relaxed">Rakshak Command Security Services provides trained security personnel for residential, commercial, industrial, hospitality, event and VIP security requirements. Discuss a deployment tailored to your premises.</p>
           </div>
         </div>
       </section>
-
-      {/* ===== SERVICES GRID ===== */}
-      <section className="bg-white py-16">
-        <div className="max-w-6xl mx-auto px-4">
-
-          {/* Semantic hidden heading for SEO */}
-          <h2 className="sr-only">
-            Professional Security Services Offered in Jaipur
-          </h2>
-
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
-
-            <ServiceBox
-              title="Residential Security Guards"
-              text="Professional residential security guards in Jaipur for societies, apartments, villas and private homes with 24×7 protection and patrolling."
-            />
-
-            <ServiceBox
-              title="Commercial & Office Security"
-              text="Reliable security guards for offices, malls, showrooms and corporate spaces to manage access control, visitor monitoring and asset safety."
-            />
-
-            <ServiceBox
-              title="Industrial Security Services"
-              text="Industrial security solutions for factories, warehouses and plants focusing on perimeter security, theft prevention and emergency response."
-            />
-
-            <ServiceBox
-              title="Event Security Management"
-              text="Trained event security guards in Jaipur for weddings, corporate events and public gatherings with proper crowd control and safety planning."
-            />
-
-            <ServiceBox
-              title="VIP & Personal Security"
-              text="High-level VIP and personal security services with experienced guards and ex-servicemen for high-risk individuals and executives."
-            />
-
-            <ServiceBox
-              title="Why Choose Rakshak Command"
-              list={[
-                "Verified & professionally trained security guards",
-                "24×7 supervision with rapid response team",
-                "Experienced ex-servicemen management",
-                "Trusted security service provider in Jaipur",
-              ]}
-            />
-
-          </div>
-        </div>
-      </section>
-
-      {/* ===== CTA SECTION ===== */}
-      <section className="bg-[rgb(28,28,28)] py-16 text-white">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-
-          <h3 className="text-2xl md:text-3xl font-extrabold">
-            Need Professional Security Guards in Jaipur?
-          </h3>
-
-          <p className="mt-3 text-gray-300 max-w-2xl mx-auto">
-            Contact Rakshak Command Security Services today for reliable and
-            affordable residential, commercial and VIP security solutions.
-          </p>
-
-          <div className="mt-6 flex justify-center gap-4 flex-wrap">
-            <Link
-              href="/contact"
-              className="px-7 py-3 bg-yellow-400 text-black font-semibold rounded-md hover:scale-105 transition"
-            >
-              Get Free Consultation
-            </Link>
-
-            <a
-              href="tel:+918003001702"
-              className="px-7 py-3 border border-yellow-400 font-semibold rounded-md hover:bg-yellow-400 hover:text-black transition"
-            >
-              Call Now
-            </a>
-          </div>
-
-        </div>
-      </section>
-
-    </main>
-  );
-}
-
-/* ===== SERVICE BOX COMPONENT ===== */
-function ServiceBox({ title, text, list }) {
-  return (
-    <article
-      className="
-        bg-[#f9fafb]
-        border-l-4 border-yellow-400
-        rounded-xl
-        p-5
-        shadow-md
-        transition-all
-        duration-300
-        hover:-translate-y-2
-        hover:shadow-xl
-      "
-    >
-      <h3 className="text-lg font-bold text-gray-900">
-        {title}
-      </h3>
-
-      {text && (
-        <p className="mt-3 text-gray-700 leading-relaxed">
-          {text}
-        </p>
-      )}
-
-      {list && (
-        <ul className="mt-3 list-disc list-inside text-gray-700 space-y-1">
-          {list.map((item, i) => (
-            <li key={i}>{item}</li>
+      <section className="bg-white py-12 md:py-16">
+        <div className="max-w-6xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service) => (
+            <article key={service.slug} className="bg-gray-50 border-l-4 border-yellow-400 rounded-xl p-6 shadow-sm hover:shadow-lg transition">
+              <ServiceHeading className="text-xl font-bold text-gray-900"><Link href={servicePath(service.slug)} className="hover:underline">{service.name}</Link></ServiceHeading>
+              <p className="mt-3 text-gray-700 leading-relaxed text-sm">{service.description}</p>
+              <Link href={servicePath(service.slug)} className="mt-4 inline-block text-gray-900 font-semibold underline underline-offset-4">Explore {service.name.toLowerCase()}</Link>
+            </article>
           ))}
-        </ul>
-      )}
-    </article>
+          <article className="rounded-xl bg-[rgb(28,28,28)] text-white p-6">
+            <ServiceHeading className="text-xl font-bold text-yellow-400">Why Choose Rakshak Command?</ServiceHeading>
+            <ul className="mt-4 list-disc pl-5 text-gray-200 space-y-2 text-sm">
+              <li>Professionally trained and verified personnel</li><li>Ex-servicemen-led management</li><li>24×7 security operations</li><li>Jaipur-based team and site-specific duty instructions</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section className="bg-[rgb(28,28,28)] py-12 text-white text-center">
+        <div className="max-w-6xl mx-auto px-4">
+          <ServiceHeading className="text-2xl md:text-3xl font-extrabold">Need Professional Security Guards in Jaipur?</ServiceHeading>
+          <p className="mt-3 text-gray-300">Contact our team to discuss your security staffing requirements.</p>
+          <div className="mt-6 flex justify-center gap-4 flex-wrap">
+            <Link href="/contact" className="px-7 py-3 bg-yellow-400 text-black font-semibold rounded-md hover:bg-yellow-500">Get Free Consultation</Link>
+            <a href="tel:+918003001702" className="px-7 py-3 border border-yellow-400 font-semibold rounded-md hover:bg-yellow-400 hover:text-black">Call Now</a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

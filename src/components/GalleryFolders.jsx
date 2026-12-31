@@ -24,16 +24,17 @@ const folders = [
   },
 ];
 
-export default function GalleryFolders() {
+export default function GalleryFolders({ pageHeading = false }) {
+  const Heading = pageHeading ? "h1" : "h2";
   return (
     <section className="py-20 bg-[#eef3f9]">
       <div className="max-w-6xl mx-auto px-4">
 
         {/* ===== Heading ===== */}
         <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold text-[rgb(28,28,28)]">
+          <Heading className="text-3xl md:text-4xl font-bold text-[rgb(28,28,28)]">
             Our Security Team in Action
-          </h2>
+          </Heading>
 
           {/* Yellow underline */}
           <div className="mx-auto mt-3 h-[3px] w-20 bg-yellow-400 rounded-full" />

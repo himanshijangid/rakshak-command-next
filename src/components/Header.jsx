@@ -159,6 +159,7 @@ const Header = () => {
                 <li>
                   <a
                     href={`${operationsUrl}/admin`}
+                    rel="nofollow"
                     className="inline-flex items-center gap-1.5 rounded-md border border-yellow-400 px-3 py-2 text-sm font-semibold text-yellow-400 transition hover:bg-yellow-400 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
                   >
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -231,6 +232,7 @@ const Header = () => {
               <li className="mt-4 border-t border-white/20 pt-4">
                 <a
                   href={`${operationsUrl}/admin`}
+                    rel="nofollow"
                   onClick={() => setIsSidebarOpen(false)}
                   className="flex items-center gap-3 rounded-md border border-yellow-400 px-4 py-3 font-semibold text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
                 >

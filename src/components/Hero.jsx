@@ -2,7 +2,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
+import Link from "next/link";
 import emailjs from "@emailjs/browser";
 import { Download, Smartphone } from "lucide-react";
 
@@ -32,6 +33,7 @@ export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => {
       setCurrentSlide((i) => (i + 1) % desktopImages.length);
     }, 4000);
@@ -107,6 +109,7 @@ export default function Hero() {
 
       if (result.status === 200) {
         setIsSuccess(true);
+        window.dispatchEvent(new CustomEvent("rcss-lead-success", { detail: "hero" }));
         setStatus(
           "Inquiry sent successfully! Our team will contact you shortly."
         );
@@ -125,64 +128,19 @@ export default function Hero() {
   return (
     <div className="relative flex flex-col min-h-[calc(100vh-72px)] md:min-h-[600px]">
 
-      {/* ===== SEO H1 (HIDDEN) ===== */}
-      <h1 className="sr-only">
-        Professional Security Guard Services in Jaipur | Rakshak Command
-      </h1>
-
-      {/* ===== BACKGROUND SLIDER ===== */}
+      {/* Responsive art direction: a single picture per slide instead of duplicate mobile/desktop requests. */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
-
-        {/* DESKTOP SLIDER */}
-        <div className="hidden md:block h-full">
-          <div
-            className="flex h-full transition-transform duration-1000"
-            style={{
-              transform: `translateX(-${currentSlide * 100}%)`,
-            }}
-          >
-            {desktopImages.map((img, i) => (
-              <div
-                key={i}
-                className="w-full h-full flex-shrink-0 relative"
-              >
-                <Image
-                  src={img}
-                  alt="Security guard services in Jaipur by Rakshak Command"
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                  priority={i === 0}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* MOBILE SLIDER */}
-        <div className="block md:hidden h-full">
-          <div
-            className="flex h-full transition-transform duration-1000"
-            style={{
-              transform: `translateX(-${currentSlide * 100}%)`,
-            }}
-          >
-            {mobileImages.map((img, i) => (
-              <div
-                key={i}
-                className="w-full h-full flex-shrink-0 relative"
-              >
-                <Image
-                  src={img}
-                  alt="Professional security guards in Jaipur"
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                  priority={i === 0}
-                />
-              </div>
-            ))}
-          </div>
+        <div className="flex h-full transition-transform duration-1000 motion-reduce:transition-none" style={{transform: `translateX(-${currentSlide * 100}%)`}}>
+          {desktopImages.map((image, index) => {
+            const mobile = getImageProps({src: mobileImages[index], alt: "", fill: true, sizes: "100vw"}).props;
+            const desktop = getImageProps({src: image, alt: "", fill: true, sizes: "100vw"}).props;
+            return <div key={image} className="relative w-full h-full shrink-0">
+              <picture>
+                <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />
+                <img {...mobile} alt="" className="object-cover" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "low"} />
+              </picture>
+            </div>;
+          })}
         </div>
 
         {/* OVERLAY */}
@@ -200,9 +158,8 @@ export default function Hero() {
             </span>
           </p>
 
-          <p className="mt-5 max-w-xl text-gray-200">
-            Jaipur’s No.1 Security Services — Trusted & Verified Guards 24×7
-          </p>
+          <h1 className="mt-5 max-w-xl text-xl md:text-2xl font-semibold text-gray-100">Professional Security Guard Services in Jaipur</h1>
+          <p className="mt-2 max-w-xl text-gray-200">Trusted &amp; verified guards • Ex-servicemen-led management • 24×7 security operations</p>
 
           <div className="mt-7 flex gap-3 flex-wrap">
             <a
@@ -231,8 +188,13 @@ export default function Hero() {
             </div>
             <a
               href="/download/guard-app"
-              download="RCSS-Guard-Pilot.apk"
-              aria-label="Install RCSS Guard App (download Android APK)"
+              aria-label="Install RCSS Guard App for Android or iPhone"
+              onClick={(event) => {
+                if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) {
+                  event.preventDefault();
+                  window.location.assign("https://rakshak-command-operations.laceyorbit2048.chatgpt.site/guard?install=ios");
+                }
+              }}
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-yellow-400 px-3 py-2 text-sm font-bold text-black transition hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
@@ -268,7 +230,7 @@ export default function Hero() {
                 onChange={handleChange}
                 required
                 className="w-full border p-2 text-black bg-white placeholder-gray-500"
-                placeholder="Name"
+                placeholder="Name" aria-label="Full name" autoComplete="name"
               />
 
               <input
@@ -278,7 +240,7 @@ export default function Hero() {
                 onChange={handleChange}
                 required
                 className="w-full border p-2 text-black bg-white placeholder-gray-500"
-                placeholder="Phone"
+                placeholder="Phone" aria-label="Phone number" autoComplete="tel"
               />
 
               <input
@@ -288,11 +250,11 @@ export default function Hero() {
                 onChange={handleChange}
                 required
                 className="w-full border p-2 text-black bg-white placeholder-gray-500"
-                placeholder="Email"
+                placeholder="Email" aria-label="Email address" autoComplete="email"
               />
 
               <select
-                name="service"
+                name="service" aria-label="Select security service"
                 value={form.service}
                 onChange={handleChange}
                 required
@@ -301,6 +263,9 @@ export default function Hero() {
                 <option value="">Select Service</option>
                 <option>Residential</option>
                 <option>Commercial</option>
+                <option>Hotel / Hospitality</option>
+                <option>Industrial</option>
+                <option>Bouncers / Doorman</option>
                 <option>Event</option>
                 <option>VIP</option>
               </select>
@@ -310,9 +275,10 @@ export default function Hero() {
                 value={form.user_message}
                 onChange={handleChange}
                 className="w-full border p-2 text-black bg-white placeholder-gray-500"
-                placeholder="Message"
+                placeholder="Message" aria-label="Optional inquiry message"
               />
 
+              <p className="text-xs text-gray-700">We use your details to respond to this inquiry. <Link href="/privacy" className="underline">Privacy notice</Link>.</p>
               <button
                 type="submit"
                 disabled={loading}

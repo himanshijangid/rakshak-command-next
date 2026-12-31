@@ -1,4 +1,9 @@
+import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import GalleryViewer from "@/components/GalleryViewer";
+
+export const metadata = pageMetadata({ title: "Professional Doorman Gallery \u2013 Jaipur", description: "View Rakshak Command doorman photographs and learn about entrance assistance and access control for Jaipur businesses.", path: "/gallery/doorman", image: "/images/gallery/doorman/d1.jpg" });
 
 const images = [
   { src: "/images/gallery/doorman/d1.jpg", alt: "Professional doorman welcoming guests" },
@@ -7,7 +12,7 @@ const images = [
 
 export default function DoormanGallery() {
   return (
-    <section className="py-20 bg-[#eef3f9]">
+    <><Breadcrumbs items={[{name:"Gallery",path:"/gallery"},{name:"Doorman",path:"/gallery/doorman"}]} /><section className="py-20 bg-[#eef3f9]">
       <div className="max-w-6xl mx-auto px-4">
 
         {/* ===== Heading ===== */}
@@ -24,7 +29,8 @@ export default function DoormanGallery() {
         </div>
 
         <GalleryViewer images={images} />
+        <div className="text-center mt-10"><Link href="/services/doorman-jaipur" className="inline-block bg-yellow-400 text-black font-semibold rounded px-6 py-3 hover:bg-yellow-500">Explore related services</Link> <Link href="/contact" className="inline-block underline font-semibold ml-4">Request a quote</Link></div>
       </div>
-    </section>
+    </section></>
   );
 }

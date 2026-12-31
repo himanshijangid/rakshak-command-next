@@ -1,4 +1,9 @@
+import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import GalleryViewer from "@/components/GalleryViewer";
+
+export const metadata = pageMetadata({ title: "Professional Bouncers Gallery \u2013 Jaipur", description: "Explore photographs of professional bouncers and event security teams from Rakshak Command in Jaipur.", path: "/gallery/bouncers", image: "/images/gallery/bouncers/b1.jpg" });
 
 const images = Array.from({ length: 8 }, (_, i) => ({
   src: `/images/gallery/bouncers/b${i + 1}.jpg`,
@@ -7,7 +12,7 @@ const images = Array.from({ length: 8 }, (_, i) => ({
 
 export default function BouncersGallery() {
   return (
-    <section className="py-20 bg-[#eef3f9]">
+    <><Breadcrumbs items={[{name:"Gallery",path:"/gallery"},{name:"Bouncers",path:"/gallery/bouncers"}]} /><section className="py-20 bg-[#eef3f9]">
       <div className="max-w-6xl mx-auto px-4">
 
         {/* ===== Heading ===== */}
@@ -24,7 +29,8 @@ export default function BouncersGallery() {
         </div>
 
         <GalleryViewer images={images} />
+        <div className="text-center mt-10"><Link href="/services/bouncers-jaipur" className="inline-block bg-yellow-400 text-black font-semibold rounded px-6 py-3 hover:bg-yellow-500">Explore related services</Link> <Link href="/contact" className="inline-block underline font-semibold ml-4">Request a quote</Link></div>
       </div>
-    </section>
+    </section></>
   );
 }

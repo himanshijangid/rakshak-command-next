@@ -22,16 +22,18 @@ const guardData = [
   },
 ];
 
-const Guards = () => {
+const Guards = ({ pageHeading = false }) => {
+  const Heading = pageHeading ? "h1" : "h2";
+  const TeamHeading = pageHeading ? "h2" : "h3";
   return (
     <section className="w-full py-16 bg-gray-100">
       <div className="max-w-7xl mx-auto px-4">
 
         {/* ===== HEADING ===== */}
         <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl font-extrabold uppercase text-gray-900 tracking-wide">
+          <Heading className="text-3xl md:text-4xl font-extrabold uppercase text-gray-900 tracking-wide">
             Our Professional Security Guards
-          </h2>
+          </Heading>
 
           {/* Yellow Line */}
           <div className="w-20 h-[3px] bg-yellow-400 mx-auto my-4 rounded-full" />
@@ -82,9 +84,9 @@ const Guards = () => {
 
               {/* CONTENT */}
               <div className="p-5 text-center bg-[rgb(28,28,28)]">
-                <h3 className="text-lg font-bold text-white">
+                <TeamHeading className="text-lg font-bold text-white">
                   {guard.title}
-                </h3>
+                </TeamHeading>
                 <p className="mt-2 text-sm text-gray-300">
                   {guard.desc}
                 </p>

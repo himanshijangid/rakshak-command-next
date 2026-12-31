@@ -1,15 +1,7 @@
 import Guards from "@/components/Guards";
-export const metadata = {
-  title: "Trained Security Guards in Jaipur | Rakshak Command",
-  description:
-    "Hire trained and background-verified security guards in Jaipur from Rakshak Command for residential societies, offices, industries, events and VIP protection.",
-};
-
-
-export default function GuardsPage() {
-  return (
-    <main>
-      <Guards />
-    </main>
-  );
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({ title: "Hire Trained Security Guards in Jaipur", description: "Discover our trained residential, commercial and event security teams in Jaipur. Contact Rakshak Command to discuss guard deployment.", path: "/guards" });
+export default function Page() {
+  return <><Breadcrumbs items={[{name: "Guards", path: "/guards"}]} /><Guards pageHeading /> </>;
 }

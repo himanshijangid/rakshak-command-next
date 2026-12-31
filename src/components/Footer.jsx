@@ -1,4 +1,5 @@
 
+import CookieSettings from "@/components/CookieSettings";
 import Link from "next/link";
 import { LuMapPin } from "react-icons/lu";
 import {
@@ -14,7 +15,7 @@ import { MdMail } from "react-icons/md";
 const Footer = () => {
   return (
     <>
-      <section className="bg-[rgb(16,16,16)] text-white py-12">
+      <footer className="bg-[rgb(16,16,16)] text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
@@ -32,9 +33,9 @@ const Footer = () => {
 
             {/* Useful Links */}
             <div>
-              <h5 className="text-xl font-semibold mb-4">
+              <h2 className="text-xl font-semibold mb-4">
                 Useful Links
-              </h5>
+              </h2>
 
               <ul className="space-y-2">
                 <li>
@@ -66,14 +67,18 @@ const Footer = () => {
                     Guards
                   </Link>
                 </li>
+                <li><Link href="/careers/security-guard-jobs-jaipur" className="hover:text-yellow-400">Careers</Link></li>
+                <li><Link href="/knowledge" className="hover:text-yellow-400">Knowledge Centre</Link></li>
+                <li><Link href="/privacy" className="hover:text-yellow-400">Privacy Notice</Link></li>
+                <li><CookieSettings /></li>
               </ul>
             </div>
 
             {/* Contact */}
             <div>
-              <h5 className="text-xl font-semibold mb-4">
+              <h2 className="text-xl font-semibold mb-4">
                 Contact Us
-              </h5>
+              </h2>
 
               <div className="flex flex-col space-y-3">
 
@@ -118,9 +123,9 @@ const Footer = () => {
 
             {/* Social Media */}
             <div>
-              <h5 className="text-xl font-semibold mb-4">
+              <h2 className="text-xl font-semibold mb-4">
                 Social Media
-              </h5>
+              </h2>
 
               <div className="flex flex-wrap items-center gap-4">
 
@@ -195,10 +200,8 @@ const Footer = () => {
 
           </div>
         </div>
-      </section>
-
       {/* Bottom Bar */}
-      <footer className="w-full bg-[rgb(28,28,28)] text-center py-4">
+      <div className="w-full bg-[rgb(28,28,28)] text-center py-4">
         <p className="text-gray-300 text-sm">
           &copy; {new Date().getFullYear()}{" "}
           <Link href="/" className="text-yellow-400 hover:underline">
@@ -206,6 +209,7 @@ const Footer = () => {
           </Link>
           . All Rights Reserved.
         </p>
+      </div>
       </footer>
     </>
   );

@@ -1,15 +1,7 @@
 import Services from "@/components/Services";
-
-export const metadata = {
-  title: "Security Guard Services in Jaipur | Rakshak Command",
-  description:
-    "Professional security guard services in Jaipur for homes, offices, industries, events and VIP protection. Trusted & verified guards by Rakshak Command.",
-  robots: "index, follow",
-  alternates: {
-    canonical: "https://rakshakcommand.in/services",
-  },
-};
-
-export default function ServicesPage() {
-  return <Services />;
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({ title: "Security Services in Jaipur | Rakshak Command", description: "Explore residential, corporate, hotel, factory, event, VIP and doorman security services in Jaipur. Request a tailored guarding proposal.", path: "/services" });
+export default function Page() {
+  return <><Breadcrumbs items={[{name: "Services", path: "/services"}]} /><Services pageHeading /> </>;
 }
