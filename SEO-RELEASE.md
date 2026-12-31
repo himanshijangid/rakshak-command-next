@@ -9,7 +9,7 @@ The production website stays unchanged while this branch is under review.
 - Eight tailored service pages with existing RCSS assets, client inquiry calls to action, breadcrumb and Service JSON-LD.
 - Eight original educational guides, public recruitment page, SEO privacy notice.
 - Local business address and contact details retained; structured data improved with stable @id and map / social links. Unverified coordinates and generic price range removed; confirm exact office pin and actual hours before restoring geo/openingHoursSpecification.
-- Homepage responsive art-direction images preserve desktop/mobile variants and avoid duplicate device-specific sliders. Existing APK bytes unchanged; X-Robots-Tag noindex added to download route.
+- Homepage responsive art-direction images preserve desktop/mobile variants and avoid duplicate device-specific sliders. Existing APK bytes unchanged; X-Robots-Tag noindex added to download route. Includes iPhone/iPad redirect to the RCSS web app and a client-side iPad desktop-mode fallback. Run node scripts/check-guard-download.mjs before release.
 - Optional GA4 analytics; successful form events, WhatsApp/call and guard-app download clicks; no form values sent; opt-in only, production-domain only. Consent can be withdrawn.
 - Public pages remain indexable; links to operations admin are nofollow. Operations portal controls must be applied separately.
 
