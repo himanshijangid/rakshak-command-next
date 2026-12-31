@@ -1,10 +1,7 @@
 import About from "@/components/About";
-export const metadata = {
-  title: "About Rakshak Command Security Services",
-  description:
-    "Learn about Rakshak Command Security Services, a Jaipur-based security company led by ex-servicemen, providing disciplined and professional security guards for homes, offices, industries and events.",
-};
-
-export default function AboutPage() {
-  return <About />;
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata({ title: "About Rakshak Command Security Services, Jaipur", description: "Meet our ex-servicemen-led security company in Jaipur and learn about guard verification, training, discipline and supervision.", path: "/about" });
+export default function Page() {
+  return <><Breadcrumbs items={[{name: "About", path: "/about"}]} /><About pageHeading /> </>;
 }

@@ -1,14 +1,10 @@
 import Image from "next/image";
 
-export const metadata = {
-  title: "About Rakshak Command Security Services",
-  description:
-    "Rakshak Command Security Services is a trusted security company in Jaipur led by ex-servicemen with decades of army and private security experience.",
-};
-
-const About = () => {
+const About = ({ pageHeading = false }) => {
+  const Heading = pageHeading ? "h1" : "h2";
+  const Highlight = pageHeading ? "h2" : "h3";
   return (
-    <main>
+    <>
 
       {/* ===== ABOUT SECTION ===== */}
       <section className="py-16 bg-white text-black">
@@ -30,9 +26,9 @@ const About = () => {
 
             {/* RIGHT CONTENT */}
             <div className="md:w-1/2">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">
+              <Heading className="text-3xl md:text-4xl font-extrabold text-gray-900">
                 About Rakshak Command
-              </h2>
+              </Heading>
 
               <div className="w-16 h-1 bg-yellow-400 rounded-full mt-3"></div>
 
@@ -67,27 +63,27 @@ const About = () => {
         <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 text-center">
 
           <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition">
-            <h3 className="text-lg font-bold text-gray-900">
+            <Highlight className="text-lg font-bold text-gray-900">
               Ex-Servicemen Leadership
-            </h3>
+            </Highlight>
             <p className="mt-2 text-gray-600 text-sm">
               Managed by experienced army veterans ensuring discipline and accountability.
             </p>
           </div>
 
           <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition">
-            <h3 className="text-lg font-bold text-gray-900">
+            <Highlight className="text-lg font-bold text-gray-900">
               Trained & Verified Guards
-            </h3>
+            </Highlight>
             <p className="mt-2 text-gray-600 text-sm">
               Every guard is background checked and professionally trained before deployment.
             </p>
           </div>
 
           <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition">
-            <h3 className="text-lg font-bold text-gray-900">
+            <Highlight className="text-lg font-bold text-gray-900">
               Trusted Across Jaipur
-            </h3>
+            </Highlight>
             <p className="mt-2 text-gray-600 text-sm">
               A reliable and trusted security services provider across Jaipur and nearby areas.
             </p>
@@ -96,7 +92,7 @@ const About = () => {
         </div>
       </section>
 
-    </main>
+    </>
   );
 };
 

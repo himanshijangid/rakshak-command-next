@@ -9,6 +9,7 @@ const stats = [
   { value: "Jaipur Based Team", label: "Local Rapid Response Support", icon: "📍" },
 ];
 
+// Actual client identities are intentionally not guessed. Confirm names before adding named alt text.
 const clients = [
   { name: "Client 01", image: "/images/client%20logo/client01.png" },
   { name: "Client 02", image: "/images/client%20logo/client02.png" },
@@ -124,7 +125,7 @@ export default function ClientSection() {
                     aria-hidden={group === 1}
                   >
 
-                    {clients.map((client) => (
+                    {clients.map((client, index) => (
                       <div
                         key={client.name}
                         className="client-logo flex items-center justify-center min-w-[190px] md:min-w-[220px] h-[110px] px-5 py-5"
@@ -132,9 +133,10 @@ export default function ClientSection() {
 
                         <img
                           src={client.image}
-                          alt={client.name}
+                          alt={group === 0 ? "RCSS client logo " + (index + 1) : ""}
                           className="max-w-full max-h-[75px] w-auto h-auto object-contain"
                           loading="lazy"
+                          decoding="async"
                         />
 
                       </div>

@@ -19,6 +19,7 @@ export function GET() {
       "Content-Length": String(apk.byteLength),
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex",
     },
   });
 }

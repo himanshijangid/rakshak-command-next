@@ -3,9 +3,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import emailjs from "@emailjs/browser";
 
-const Contact = () => {
+const Contact = ({ pageHeading = false }) => {
+  const Heading = pageHeading ? "h1" : "h2";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -47,6 +49,7 @@ const Contact = () => {
 
       if (result.status === 200) {
         setIsSuccess(true);
+        window.dispatchEvent(new CustomEvent("rcss-lead-success", { detail: "contact" }));
         setStatus("Message sent successfully! Our team will contact you shortly.");
 
         setFormData({
@@ -74,6 +77,7 @@ const Contact = () => {
           src="/images/contact-bg.jpg"
           alt="Contact Rakshak Command Security Services"
           fill
+          sizes="100vw"
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/70"></div>
@@ -82,9 +86,9 @@ const Contact = () => {
       <div className="w-full max-w-4xl mx-auto px-4">
         {/* ===== HEADING ===== */}
         <div className="text-center mb-10">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white">
-            Send Your Inquiry
-          </h1>
+          <Heading className="text-3xl md:text-4xl font-extrabold text-white">
+            {pageHeading ? "Contact Rakshak Command Security Services" : "Send Your Inquiry"}
+          </Heading>
 
           <p className="mt-3 text-gray-300">
             Our team will get back to you shortly.
@@ -101,7 +105,7 @@ const Contact = () => {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Full Name"
+                placeholder="Full Name" aria-label="Full name" autoComplete="name"
                 required
                 className="w-full text-black bg-white px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
               />
@@ -111,7 +115,7 @@ const Contact = () => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Email"
+                placeholder="Email" aria-label="Email address" autoComplete="email"
                 required
                 className="w-full px-4 py-2 text-black bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
               />
@@ -121,7 +125,7 @@ const Contact = () => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="Phone Number"
+                placeholder="Phone Number" aria-label="Phone number" autoComplete="tel"
                 required
                 className="w-full px-4 py-2 text-black bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
               />
@@ -130,12 +134,13 @@ const Contact = () => {
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Message"
+                placeholder="Message" aria-label="Inquiry message"
                 rows="4"
                 required
                 className="w-full px-4 py-2 text-black bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
               />
 
+              <p className="text-sm text-gray-700">We use your details to respond to this inquiry. <Link href="/privacy" className="underline">Privacy notice</Link>.</p>
               <div className="text-center">
                 <button
                   type="submit"

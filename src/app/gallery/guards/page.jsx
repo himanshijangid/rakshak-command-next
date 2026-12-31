@@ -1,4 +1,9 @@
+import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import GalleryViewer from "@/components/GalleryViewer";
+
+export const metadata = pageMetadata({ title: "Security Guards on Duty \u2013 Jaipur", description: "View Rakshak Command security guard photographs and explore trained guard deployment for homes, offices and industrial premises in Jaipur.", path: "/gallery/guards", image: "/images/gallery/guards/g1.jpg" });
 
 const images = Array.from({ length: 15 }, (_, i) => ({
   src: `/images/gallery/guards/g${i + 1}.jpg`,
@@ -7,7 +12,7 @@ const images = Array.from({ length: 15 }, (_, i) => ({
 
 export default function GuardsGallery() {
   return (
-    <section className="py-20 bg-[#eef3f9]">
+    <><Breadcrumbs items={[{name:"Gallery",path:"/gallery"},{name:"Security Guards",path:"/gallery/guards"}]} /><section className="py-20 bg-[#eef3f9]">
       <div className="max-w-6xl mx-auto px-4">
 
         {/* ===== Heading ===== */}
@@ -24,7 +29,8 @@ export default function GuardsGallery() {
         </div>
 
         <GalleryViewer images={images} />
+        <div className="text-center mt-10"><Link href="/guards" className="inline-block bg-yellow-400 text-black font-semibold rounded px-6 py-3 hover:bg-yellow-500">Explore related services</Link> <Link href="/contact" className="inline-block underline font-semibold ml-4">Request a quote</Link></div>
       </div>
-    </section>
+    </section></>
   );
 }
